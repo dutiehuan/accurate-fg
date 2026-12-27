@@ -1,0 +1,40 @@
+# accurate-fg — 准确前台操作工具
+
+免费公开项目。Windows 前台自动化：**快、准、省额度**。
+
+## 原理
+1. **UIA 按名字定位**（系统自带 .NET UI Automation，不用装库）：精确匹配优先，子串其次；**多匹配/没找到直接失败，绝不乱点**。
+2. **模板匹配兜底**（C# NCC，阈值 0.90 门控）：UIA 找不到时用图标模板匹配，分数不够不点。
+3. **丝滑真鼠标**：120 步/秒缓入缓出滑到元素正中心，能看清移动轨迹。
+4. **本地验证**：点击后回读前台窗口标题确认。
+5. **只回 JSON 文本**（<1KB），失败才截局部图——给 AI agent 调用省额度，一次约几百 token，旧截图流程 2–5 万。
+
+## 硬规矩
+- 坐标全物理像素（DPI-aware），禁止逻辑/物理混用。
+- 禁止盲点缓存坐标（任务栏图标会移位，同日实测移位两次）。
+- 托盘应用先点开「显示隐藏的图标」再按名字找；微信必须从托盘图标打开，不能切窗口（会卡住）。
+
+## 用法
+```powershell
+# 查找（不点击）
+python accurate_fg.py uia-find 微信 tray
+python accurate_fg.py uia-find ChatGPT taskbar
+
+# 查找并丝滑点击
+python accurate_fg.py uia-click 微信 tray
+
+# 模板匹配自测
+python accurate_fg.py tpl-selftest
+```
+scope: `tray`（托盘，含溢出面板）/ `taskbar`（任务栏）/ `desktop`（桌面窗口）。
+
+## 依赖
+- Windows 10/11，Python 3.10+（标准库即可；模板匹配自测需 Pillow）
+- PowerShell（系统自带，UIA 定位用）
+- 模板匹配 exe 由 `tpl_match.cs` 用系统 csc 编译，无第三方库
+
+## 下载
+夸克网盘：https://pan.quark.cn/s/148d28065414 （永久有效）
+
+## 许可证
+MIT，免费使用、修改、分发。
