@@ -42,7 +42,7 @@ scope: `tray`（托盘，含溢出面板）/ `taskbar`（任务栏）/ `desktop`
 - 模板匹配 exe 由 `tpl_match.cs` 用系统 csc 编译，无第三方库
 
 ## 下载
-夸克网盘：https://pan.quark.cn/s/148d28065414 （永久有效）
+夸克网盘：https://pan.quark.cn/s/87fd3cfa649e （永久有效）
 
 ## 许可证
 MIT，免费使用、修改、分发。
