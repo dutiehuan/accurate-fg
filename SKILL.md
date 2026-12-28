@@ -18,7 +18,7 @@ description: 给 Muse 加双眼睛和手：UIA按名看清桌面元素+模板匹
 - 任何需要真鼠标前台操作、且要看清移动的场景
 
 ## 定位链（按序，成功即停）
-1. UIA 按名字定位：`python accurate_fg.py uia-click <名字> <tray|taskbar|desktop>`
+1. UIA 按名字定位：`python accurate_fg.py uia-click <名字> <tray|taskbar|windows>`
    - 精确匹配优先，子串其次；多匹配/没找到直接失败，绝不乱点
    - 托盘先点开「显示隐藏的图标」再找（工具内置）
 2. 模板匹配兜底：UIA 找不到时用图标模板，分数≥0.90 才点
@@ -31,6 +31,12 @@ description: 给 Muse 加双眼睛和手：UIA按名看清桌面元素+模板匹
 - 微信从托盘图标打开，不切窗口（会卡住）
 - 只回 JSON 文本，失败才截局部图；一次约几百 token
 - 多匹配停住上报，不猜
+
+## 优化版（2026-12-28）
+- UIA 常驻守护：`python accurate_fg.py daemon start|status|stop`，命名管道查询，托盘 50ms 轮询等坐标稳定。
+- 三级匹配精确>前缀>子串，多命中 ambiguous 不点；模板兜底 `templates/<scope>/<name>.png`，阈值 0.90。
+- 多步动作优先 batch 链式一次完成（find/click/type/verify），只回紧凑 JSON 省额度；失败即停、失败截图 400×300。
+- 实测：托盘 398.8ms、任务栏 87.8ms、窗口 73.5ms（BENCH.md）。
 
 ## 示例
 ```powershell

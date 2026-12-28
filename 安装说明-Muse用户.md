@@ -28,4 +28,4 @@ python accurate_fg.py uia-find 微信 tray
 返回 ok=true、唯一命中、带中心坐标即装好。
 
 ## 依赖
-Windows 10/11 + Python 3.10+（标准库即可），PowerShell 系统自带，不用装第三方库。
+Windows 10/11 + Python 3.10+（3.13 实测）；.NET Framework 4.x csc.exe 与 UIAutomation 系统自带，首次查询自动编译守护进程；模板匹配需 Pillow。
